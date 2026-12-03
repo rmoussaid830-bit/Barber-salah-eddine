@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barber Salah Eddine Dahbi — 3D Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0e0d0b;
+      --bg-elevated: #171512;
+      --bg-card: #1d1a16;
+      --cream: #f7f4ee;
+      --cream-muted: #c9c2b5;
+      --copper: #b87333;
+      --copper-bright: #d9914b;
+      --copper-soft: rgba(184, 115, 51, 0.16);
+      --border-subtle: rgba(247, 244, 238, 0.11);
+      --border-copper: rgba(217, 145, 75, 0.35);
+      --shadow-3d: 0 24px 60px rgba(0, 0, 0, 0.58), 0 2px 0 rgba(255, 224, 185, 0.08) inset;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --transition: 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--cream);
+      line-height: 1.7;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(184, 115, 51, 0.18), transparent 42%),
+        radial-gradient(circle at 85% 24%, rgba(217, 145, 75, 0.11), transparent 38%),
+        linear-gradient(180deg, #0d0c0a 0%, #14120f 55%, #0c0b09 100%);
+    }
+
+    #cursor-glow {
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(217, 145, 75, 0.12) 0%, rgba(184, 115, 51, 0.03) 45%, transparent 72%);
+      z-index: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .container {
+      width: min(1160px, 92vw);
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(14, 13, 11, 0.78);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 15px 0;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--cream);
+    }
+
+    .brand-title {
+      font-family: 'Playfair Display', 'Plus Jakarta Sans', serif;
+      font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--cream);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--copper-bright);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--cream-muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--copper-bright);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 11px 18px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--copper-bright), var(--copper));
+      color: #120e0a;
+      box-shadow: 0 10px 26px rgba(184, 115, 51, 0.32);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(217, 145, 75, 0.45);
+    }
+
+    .btn-ghost {
+      background: rgba(247, 244, 238, 0.04);
+      color: var(--cream);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-copper);
+      background: rgba(184, 115, 51, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #25d366, #159b47);
+      color: #08150c;
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.25);
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 16px 34px rgba(37, 211, 102, 0.36);
+    }
+
+    .btn-reels {
+      background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(221, 42, 123, 0.28);
+    }
+
+    .btn-reels:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(221, 42, 123, 0.42);
+    }
+
+    .btn-danger {
+      background: rgba(255, 107, 107, 0.14);
+      color: #ff9c9c;
+      border-color: rgba(255, 107, 107, 0.35);
+    }
+
+    .btn-danger:hover {
+      background: rgba(255, 107, 107, 0.24);
+    }
+
+    /* 3D Tilt Wrapper */
+    .tilt-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow var(--transition), border-color var(--transition);
+      box-shadow: var(--shadow-3d);
+      position: relative;
+    }
+
+    .tilt-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 214, 165, 0.12), transparent 65%);
+      opacity: 0;
+      transition: opacity 250ms ease;
+    }
+
+    .tilt-card:hover::after {
+      opacity: 1;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 44px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-main {
+      background: linear-gradient(155deg, rgba(29, 26, 22, 0.95), rgba(18, 16, 13, 0.96));
+      border: 1px solid var(--border-copper);
+      border-radius: var(--radius-lg);
+      padding: clamp(26px, 4vw, 44px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .badge-3d {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--copper-soft);
+      border: 1px solid var(--border-copper);
+      color: var(--copper-bright);
+      font-size: 0.82rem;
+      font-weight: 700;
+      transform: translateZ(18px);
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', 'Cairo', serif;
+      font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+      line-height: 1.18;
+      font-weight: 700;
+      color: var(--cream);
+      transform: translateZ(24px);
+    }
+
+    .hero-title span {
+      color: var(--copper-bright);
+      display: block;
+      font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+      margin-top: 6px;
+    }
+
+    .hero-desc {
+      color: var(--cream-muted);
+      font-size: 1rem;
+      max-width: 58ch;
+      transform: translateZ(14px);
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      transform: translateZ(20px);
+    }
+
+    .hero-side {
+      background: linear-gradient(165deg, rgba(35, 30, 24, 0.92), rgba(16, 14, 12, 0.96));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .stage-3d-box {
+      border-radius: var(--radius-md);
+      padding: 22px;
+      background: radial-gradient(circle at top right, rgba(217, 145, 75, 0.2), rgba(14, 13, 11, 0.85));
+      border: 1px solid var(--border-copper);
+      transform: translateZ(22px);
+    }
+
+    .stage-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--copper-bright);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .stage-heading {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .stage-meta {
+      font-size: 0.9rem;
+      color: var(--cream-muted);
+    }
+
+    .map-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .info-pills {
+      display: grid;
+      gap: 10px;
+      transform: translateZ(16px);
+    }
+
+    .info-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 15px;
+      border-radius: var(--radius-sm);
+      background: rgba(247, 244, 238, 0.03);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.9rem;
+    }
+
+    .info-pill strong {
+      color: var(--copper-bright);
+      font-weight: 700;
+    }
+
+    /* Sections */
+    section {
+      padding: 52px 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--copper-bright);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-size: clamp(1.55rem, 3vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .section-sub {
+      color: var(--cream-muted);
+      font-size: 0.95rem;
+      max-width: 52ch;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      background: linear-gradient(160deg, rgba(31, 27, 23, 0.95), rgba(19, 17, 14, 0.96));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .service-card:hover {
+      border-color: var(--border-copper);
+    }
+
+    .service-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: var(--copper-soft);
+      border: 1px solid var(--border-copper);
+      color: var(--copper-bright);
+      font-weight: 800;
+      font-size: 1rem;
+      transform: translateZ(18px);
+    }
+
+    .service-name {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      transform: translateZ(16px);
+    }
+
+    .service-desc {
+      color: var(--cream-muted);
+      font-size: 0.92rem;
+      transform: translateZ(12px);
+    }
+
+    .service-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      transform: translateZ(14px);
+    }
+
+    .service-tag {
+      font-size: 0.8rem;
+      color: var(--copper-bright);
+      font-weight: 700;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 0;
+      transition: color var(--transition);
+    }
+
+    .link-btn:hover {
+      color: var(--copper-bright);
+    }
+
+    /* Instagram Reels Intro & Links Grid */
+    .reels-intro-banner {
+      background: linear-gradient(145deg, rgba(38, 30, 23, 0.96), rgba(18, 15, 12, 0.98));
+      border: 1px solid var(--border-copper);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .reels-intro-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--copper-soft);
+      border: 1px solid var(--border-copper);
+      color: var(--copper-bright);
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      transform: translateZ(16px);
+    }
+
+    .reels-intro-heading {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--cream);
+      margin-bottom: 4px;
+      transform: translateZ(18px);
+    }
+
+    .reels-intro-copy {
+      color: var(--cream-muted);
+      font-size: 0.93rem;
+      max-width: 64ch;
+      transform: translateZ(12px);
+    }
+
+    .reels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .reel-card {
+      background: linear-gradient(160deg, rgba(32, 27, 23, 0.96), rgba(16, 14, 11, 0.98));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .reel-card:hover {
+      border-color: var(--border-copper);
+    }
+
+    .reel-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(221, 42, 123, 0.14);
+      border: 1px solid rgba(221, 42, 123, 0.35);
+      color: #ff9ec7;
+      font-size: 0.78rem;
+      font-weight: 800;
+      transform: translateZ(16px);
+    }
+
+    .reel-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-top: 10px;
+      transform: translateZ(16px);
+    }
+
+    .reel-url-preview {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      color: var(--cream-muted);
+      background: rgba(247, 244, 238, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-top: 10px;
+      word-break: break-all;
+      transform: translateZ(12px);
+    }
+
+    .reels-outro-box {
+      margin-top: 22px;
+      background: linear-gradient(135deg, rgba(36, 29, 22, 0.96), rgba(18, 15, 12, 0.98));
+      border: 1px solid var(--border-copper);
+      border-radius: var(--radius-lg);
+      padding: 22px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .reels-outro-text {
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      font-weight: 800;
+      color: var(--cream);
+      transform: translateZ(16px);
+    }
+
+    .reels-outro-sub {
+      color: var(--cream-muted);
+      font-size: 0.88rem;
+      margin-top: 2px;
+      transform: translateZ(12px);
+    }
+
+    /* Direct WhatsApp Box */
+    .whatsapp-feature {
+      background: linear-gradient(135deg, rgba(24, 34, 28, 0.92), rgba(18, 22, 19, 0.96));
+      border: 1px solid rgba(37, 211, 102, 0.35);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 4vw, 38px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .whatsapp-message {
+      font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+      font-weight: 800;
+      color: var(--cream);
+      margin-bottom: 6px;
+      transform: translateZ(18px);
+    }
+
+    .whatsapp-sub {
+      color: var(--cream-muted);
+      font-size: 0.92rem;
+      transform: translateZ(12px);
+    }
+
+    /* Gallery & Booking */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .panel {
+      background: linear-gradient(160deg, rgba(29, 26, 22, 0.94), rgba(17, 15, 12, 0.97));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .gallery-item {
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: #110f0d;
+      aspect-ratio: 4 / 5;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-placeholder {
+      padding: 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      gap: 8px;
+      color: var(--cream-muted);
+      font-size: 0.85rem;
+    }
+
+    .gallery-caption {
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(transparent, rgba(10, 9, 8, 0.9));
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: var(--cream);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--cream-muted);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: rgba(12, 11, 9, 0.85);
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color var(--transition);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--copper-bright);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 34px 0 48px;
+      margin-top: 24px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-meta {
+      color: var(--cream-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-meta a {
+      color: var(--copper-bright);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 5, 4, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: min(620px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: linear-gradient(160deg, #211d18, #14120f);
+      border: 1px solid var(--border-copper);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-3d);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .close-btn {
+      background: rgba(247, 244, 238, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: var(--cream);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .admin-block {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      gap: 14px;
+    }
+
+    .admin-reel-card,
+    .request-item-card {
+      display: grid;
+      gap: 8px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(247, 244, 238, 0.03);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.88rem;
+    }
+
+    .request-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .request-badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: var(--copper-soft);
+      border: 1px solid var(--border-copper);
+      color: var(--copper-bright);
+    }
+
+    .request-badge.done {
+      background: rgba(37, 211, 102, 0.14);
+      border-color: rgba(37, 211, 102, 0.35);
+      color: #6ee79c;
+    }
+
+    .request-meta {
+      color: var(--cream-muted);
+      font-size: 0.84rem;
+    }
+
+    .request-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .status-note {
+      color: #6ee79c;
+      font-size: 0.84rem;
+      font-weight: 700;
+      min-height: 20px;
+    }
+
+    .error-text {
+      color: #ff8b7a;
+      font-size: 0.86rem;
+      font-weight: 700;
+      min-height: 20px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="cursor-glow" aria-hidden="true"></div>
+  <input type="file" id="galleryFileInput" accept="image/*" multiple class="sr-only" />
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-title">Barber Salah Eddine Dahbi</span>
+        <span class="brand-sub" id="headerLocation">RN1, 10150 Skhirat • 3D Grooming Studio</span>
+      </a>
+
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="#services">الخدمات</a>
+        <a href="#reels">ريلز إنستغرام</a>
+        <a href="#whatsapp-direct">واتساب</a>
+        <a href="#gallery">المعرض</a>
+        <a href="#booking">حجز موعد</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-ghost" id="openAdminBtn">لوحة التحكم</button>
+        <a href="#booking" class="btn btn-primary">احجز الآن</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-main tilt-card">
+          <div>
+            <span class="badge-3d">✦ 3D Precision Barbering</span>
+            <h1 class="hero-title" style="margin-top: 16px;">
+              Barber Salah Eddine Dahbi
+              <span>حلاقة عصرية وعناية متكاملة في الصخيرات</span>
+            </h1>
+          </div>
+
+          <p class="hero-desc" id="heroDesc">
+            تجربة حلاقة وتصفيف راقية بلمسات ثلاثية الأبعاد، تشمل الحلاقة الكلاسيكية والتدريج، التصفيف، صباغة الشعر، وبروتين الشعر مع فيديوات ريلز إنستغرام وتواصل مباشر عبر واتساب.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#services" class="btn btn-primary">اكتشف الخدمات</a>
+            <a href="#reels" class="btn btn-reels">فيديوات الريلز</a>
+            <a id="heroWhatsappLink" href="https://wa.me/212637091367" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">واتساب مباشر</a>
+          </div>
+        </div>
+
+        <aside class="hero-side tilt-card">
+          <div class="stage-3d-box">
+            <div class="stage-label">3D Studio Showcase</div>
+            <div class="stage-heading" id="studioLocationTitle">RN1, 10150 Skhirat</div>
+            <p class="stage-meta" id="studioCoordsText">33.857821, -7.028577</p>
+            <div class="map-actions">
+              <a id="appleMapsLink" href="https://maps.apple.com/place?address=RN1,%2010150%20Skhirat,%20Maroc&coordinate=33.857821,-7.028577&name=RN1&map=explore" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="padding: 8px 12px; font-size: 0.82rem;">Apple Maps</a>
+              <a id="googleMapsLink" href="https://www.google.com/maps/search/?api=1&query=33.857821,-7.028577" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="padding: 8px 12px; font-size: 0.82rem;">Google Maps</a>
+            </div>
+          </div>
+
+          <div class="info-pills">
+            <div class="info-pill">
+              <span>واتساب</span>
+              <strong id="displayPhone">+212 637-091367</strong>
+            </div>
+            <div class="info-pill">
+              <span>إنستغرام</span>
+              <strong id="displayInsta">@salah_.eddine.dahbi</strong>
+            </div>
+            <div class="info-pill">
+              <span>الموقع</span>
+              <strong id="displayCity">RN1, 10150 Skhirat</strong>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 1. Services First -->
+    <section id="services">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">01 / الخدمات</span>
+            <h2 class="section-title">الخدمات</h2>
+          </div>
+          <p class="section-sub">عناية دقيقة بالشعر واللحية تشمل الحلاقة، التصفيف، صباغة الشعر، وبروتين الشعر.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card tilt-card">
+            <div>
+              <div class="service-icon">01</div>
+              <h3 class="service-name">حلاقة وتدريج الشعر واللحية</h3>
+              <p class="service-desc">تدريج متقن وتحديد نظيف للخطوط الجانبية واللحية حسب شكل الوجه وأسلوبك اليومي.</p>
+            </div>
+            <div class="service-footer">
+              <span class="service-tag">حلاقة</span>
+              <button type="button" class="link-btn select-service-btn" data-service="حلاقة وتدريج الشعر واللحية">اختيار الخدمة ←</button>
+            </div>
+          </article>
+
+          <article class="service-card tilt-card">
+            <div>
+              <div class="service-icon">02</div>
+              <h3 class="service-name">تصفيف الشعر</h3>
+              <p class="service-desc">تصفيف احترافي ولمسة نهائية متوازنة تمنح الشعر ثباتاً طبيعياً ومظهراً أنيقاً.</p>
+            </div>
+            <div class="service-footer">
+              <span class="service-tag">تصفيف</span>
+              <button type="button" class="link-btn select-service-btn" data-service="تصفيف الشعر">اختيار الخدمة ←</button>
+            </div>
+          </article>
+
+          <article class="service-card tilt-card">
+            <div>
+              <div class="service-icon">03</div>
+              <h3 class="service-name">صباغة الشعر</h3>
+              <p class="service-desc">تلوين وتغطية متناسقة بدرجات مدروسة بعناية للحفاظ على حيوية الشعر ولمعانه.</p>
+            </div>
+            <div class="service-footer">
+              <span class="service-tag">صباغة</span>
+              <button type="button" class="link-btn select-service-btn" data-service="صباغة الشعر">اختيار الخدمة ←</button>
+            </div>
+          </article>
+
+          <article class="service-card tilt-card">
+            <div>
+              <div class="service-icon">04</div>
+              <h3 class="service-name">بروتين الشعر</h3>
+              <p class="service-desc">جلسة بروتين لتنعيم الشعر وتغذيته وتقليل التشابك والنفشة بمظهر انسيابي مرتب.</p>
+            </div>
+            <div class="service-footer">
+              <span class="service-tag">بروتين</span>
+              <button type="button" class="link-btn select-service-btn" data-service="بروتين الشعر">اختيار الخدمة ←</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Instagram Reels Links Second with Intro & Outro -->
+    <section id="reels">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">02 / فيديوات الريلز</span>
+            <h2 class="section-title">ريلز إنستغرام</h2>
+          </div>
+          <p class="section-sub">شاهد فيديوات العمل مباشرة على إنستغرام عبر الروابط الخمسة المختارة.</p>
+        </div>
+
+        <!-- Intro Banner -->
+        <div class="reels-intro-banner tilt-card">
+          <div>
+            <span class="reels-intro-badge">✦ دخلة الفيديوات • Instagram Reels</span>
+            <h3 class="reels-intro-heading">أجواء الصالون ولمسات التدريج والتصفيف في قلب الحدث</h3>
+            <p class="reels-intro-copy">
+              هنا جمعنا ليكم 5 فيديوات ريلز مباشرة من إنستغرام باش تشوفو التفاصيل والنتيجة بعينيكم قبل ما تحجزو موعدكم.
+            </p>
+          </div>
+          <a id="reelsPageTopBtn" href="https://www.instagram.com/salah_.eddine.dahbi/" target="_blank" rel="noopener noreferrer" class="btn btn-reels">
+            زورو صفحتنا
+          </a>
+        </div>
+
+        <!-- 5 Reels Cards -->
+        <div class="reels-grid" id="reelsGrid"></div>
+
+        <!-- Outro Banner -->
+        <div class="reels-outro-box tilt-card">
+          <div>
+            <p class="reels-outro-text">زورو صفحتنا للمزيد من الفيديوهات</p>
+            <p class="reels-outro-sub">اكتشف جديد الريلز واللوك اليومي على صفحة @salah_.eddine.dahbi</p>
+          </div>
+          <a id="reelsOutroBtn" href="https://www.instagram.com/salah_.eddine.dahbi/" target="_blank" rel="noopener noreferrer" class="btn btn-reels">
+            زورو صفحتنا للمزيد من الفيديوهات
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Direct WhatsApp Box -->
+    <section id="whatsapp-direct">
+      <div class="container">
+        <div class="whatsapp-feature tilt-card">
+          <div>
+            <p class="whatsapp-message">لمزيد من المعلومات المرجو التواصل معي عبر الواتساب</p>
+            <p class="whatsapp-sub">تواصل فوري مع Barber Salah Eddine Dahbi في الصخيرات.</p>
+          </div>
+          <a id="directWhatsappBtn" href="https://wa.me/212637091367?text=%D9%84%D9%85%D8%B2%D9%8A%D8%AF%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%B1%D8%AC%D9%88%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%8A%20%D8%B9%D8%A8%D8%B1%20%D8%A7%D9%84%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+            دخول مباشر إلى واتساب
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery & Booking -->
+    <section id="gallery">
+      <div class="container split-grid">
+        <div class="panel tilt-card">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+            <div>
+              <span class="section-tag">المعرض</span>
+              <h2 class="section-title" style="font-size: 1.5rem;">صور الأعمال</h2>
+            </div>
+            <button type="button" class="btn btn-ghost" id="addGalleryPhotoBtn">إضافة صورة</button>
+          </div>
+
+          <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+
+        <div class="panel tilt-card" id="booking">
+          <span class="section-tag">الحجز</span>
+          <h2 class="section-title" style="font-size: 1.5rem;">احجز موعدك</h2>
+
+          <form class="form-grid" id="bookingForm">
+            <div class="field">
+              <label for="clientName">الاسم الكامل</label>
+              <input type="text" id="clientName" placeholder="اكتب اسمك" required />
+            </div>
+
+            <div class="field">
+              <label for="serviceSelect">الخدمة المطلوبة</label>
+              <select id="serviceSelect">
+                <option value="حلاقة وتدريج الشعر واللحية">حلاقة وتدريج الشعر واللحية</option>
+                <option value="تصفيف الشعر">تصفيف الشعر</option>
+                <option value="صباغة الشعر">صباغة الشعر</option>
+                <option value="بروتين الشعر">بروتين الشعر</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="preferredDate">اليوم أو التوقيت المفضل</label>
+              <input type="text" id="preferredDate" placeholder="مثال: اليوم بعد العصر" />
+            </div>
+
+            <div class="field">
+              <label for="clientNote">ملاحظة إضافية (اختياري)</label>
+              <textarea id="clientNote" rows="2" placeholder="أي تفاصيل إضافية..."></textarea>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px;">
+              <button type="submit" class="btn btn-primary" style="flex: 1; min-width: 190px;">إرسال الطلب إلى لوحة التحكم</button>
+              <button type="button" class="btn btn-whatsapp" id="sendWhatsappBookingBtn">واتساب مباشر</button>
+            </div>
+            <div class="status-note" id="bookingStatusNote"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong style="font-size: 1.05rem;">Barber Salah Eddine Dahbi</strong>
+        <p class="footer-meta" id="footerInfo">RN1, 10150 Skhirat • واتساب: +212 637-091367 • إنستغرام: @salah_.eddine.dahbi</p>
+      </div>
+      <div class="footer-meta">
+        <a id="footerInstaLink" href="https://www.instagram.com/salah_.eddine.dahbi/" target="_blank" rel="noopener noreferrer">@salah_.eddine.dahbi</a>
+        <span> • </span>
+        <a id="footerWaLink" href="https://wa.me/212637091367" target="_blank" rel="noopener noreferrer">واتساب</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Admin Modal -->
+  <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 class="modal-title" id="adminModalTitle">لوحة التحكم</h2>
+        <button type="button" class="close-btn" id="closeAdminBtn" aria-label="إغلاق">×</button>
+      </div>
+
+      <form id="pinForm" class="form-grid" style="margin-top: 0;">
+        <div class="field">
+          <label for="adminPinInput">الرمز السري</label>
+          <input type="password" id="adminPinInput" inputmode="numeric" autocomplete="off" placeholder="••••" required />
+        </div>
+        <div class="error-text" id="pinError"></div>
+        <button type="submit" class="btn btn-primary">دخول</button>
+      </form>
+
+      <div id="adminDashboard" style="display: none;">
+        <!-- Booking Requests Queue -->
+        <div class="admin-block" style="margin-top: 0; padding-top: 0; border-top: none;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+            <h3 style="font-size: 1.08rem; color: var(--copper-bright);">طلبات الحجز الواردة</h3>
+            <button type="button" class="btn btn-danger" id="clearRequestsBtn" style="padding: 6px 12px; font-size: 0.8rem;">حذف الكل</button>
+          </div>
+          <div id="adminRequestsContainer" style="display: grid; gap: 10px;"></div>
+        </div>
+
+        <!-- Salon & Contact Info -->
+        <div class="admin-block">
+          <h3 style="font-size: 1.05rem; color: var(--copper-bright);">معلومات الصالون والتواصل</h3>
+          <div class="field">
+            <label for="editCity">المدينة / الموقع</label>
+            <input type="text" id="editCity" />
+          </div>
+          <div class="field">
+            <label for="editWhatsapp">رقم واتساب (أرقام فقط)</label>
+            <input type="text" id="editWhatsapp" />
+          </div>
+          <div class="field">
+            <label for="editInstagram">حساب إنستغرام</label>
+            <input type="text" id="editInstagram" />
+          </div>
+          <button type="button" class="btn btn-primary" id="saveSettingsBtn">حفظ المعلومات</button>
+        </div>
+
+        <!-- Reels Links -->
+        <div class="admin-block">
+          <h3 style="font-size: 1.05rem; color: var(--copper-bright);">روابط ريلز إنستغرام (5 روابط)</h3>
+          <div id="adminReelsContainer" style="display: grid; gap: 10px;"></div>
+          <div class="status-note" id="adminSaveStatus"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const ADMIN_PIN = "5432";
+      const STORAGE_KEY = "barber_salah_eddine_dahbi_requests_v1";
+
+      const defaultReels = [
+        { title: "فيديو ريلز 01", url: "https://www.instagram.com/reel/DeARLFVxSBB/?knvt=NTBwdzB4ZGJncmU=" },
+        { title: "فيديو ريلز 02", url: "https://www.instagram.com/reel/DfM0_ynRBBU/?hvrq=MTJiNGZncmk1OGx6Ng==" },
+        { title: "فيديو ريلز 03", url: "https://www.instagram.com/reel/DfsUg4nA0j3/?lqvp=bXNuaXlrOTQyMTZi" },
+        { title: "فيديو ريلز 04", url: "https://www.instagram.com/reel/De9zk9RRQGV/?knvt=MXRlZm1rbWIxZmE5Zw==" },
+        { title: "فيديو ريلز 05", url: "https://www.instagram.com/reel/DeuPhcrN0SC/?dmpr=MXVrM25hdjFtZ3Y3dA==" }
+      ];
+
+      const state = {
+        requests: [],
+        reels: defaultReels.map((r) => ({ ...r })),
+        gallery: [
+          { src: "IMG_2733.jpeg", label: "IMG_2733.jpeg" }
+        ],
+        settings: {
+          city: "RN1, 10150 Skhirat",
+          whatsapp: "212637091367",
+          phoneDisplay: "+212 637-091367",
+          instagram: "@salah_.eddine.dahbi"
+        }
+      };
+
+      function normalizeUrl(raw) {
+        const val = String(raw || "").trim();
+        if (!val) return "https://www.instagram.com/salah_.eddine.dahbi/";
+        if (/^https?:\/\//i.test(val)) return val;
+        return "https://" + val.replace(/^\/+/, "");
+      }
+
+      function loadSavedState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed.settings) {
+            state.settings = { ...state.settings, ...parsed.settings };
+          }
+          if (Array.isArray(parsed.requests)) {
+            state.requests = parsed.requests;
+          }
+          if (Array.isArray(parsed.reels) && parsed.reels.length === defaultReels.length) {
+            state.reels = defaultReels.map((def, idx) => {
+              const savedItem = parsed.reels[idx] || {};
+              return {
+                title: savedItem.title || def.title,
+                url: normalizeUrl(savedItem.url || def.url)
+              };
+            });
+          }
+          if (Array.isArray(parsed.gallery) && parsed.gallery.length > 0) {
+            state.gallery = parsed.gallery.filter((g) => g && g.src && !String(g.src).startsWith("blob:"));
+            if (state.gallery.length === 0) {
+              state.gallery = [{ src: "IMG_2733.jpeg", label: "IMG_2733.jpeg" }];
+            }
+          }
+        } catch (_) {}
+      }
+
+      function savePersistentState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            settings: state.settings,
+            requests: state.requests,
+            reels: state.reels,
+            gallery: state.gallery.filter((g) => g && g.src && !String(g.src).startsWith("blob:"))
+          }));
+        } catch (_) {}
+      }
+
+      // Cursor glow & 3D tilt
+      const glow = document.getElementById("cursor-glow");
+      window.addEventListener("pointermove", (e) => {
+        if (glow) {
+          glow.style.left = e.clientX + "px";
+          glow.style.top = e.clientY + "px";
+        }
+      });
+
+      document.querySelectorAll(".tilt-card").forEach((card) => {
+        card.addEventListener("pointermove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const px = (x / rect.width) * 100;
+          const py = (y / rect.height) * 100;
+          const rotateY = ((px - 50) / 50) * 6;
+          const rotateX = ((50 - py) / 50) * 6;
+          card.style.setProperty("--mx", px + "%");
+          card.style.setProperty("--my", py + "%");
+          card.style.transform = `perspective(950px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-3px)`;
+        });
+
+        card.addEventListener("pointerleave", () => {
+          card.style.transform = "";
+        });
+      });
+
+      // Instagram Reels Grid
+      const reelsGrid = document.getElementById("reelsGrid");
+
+      function renderReels() {
+        reelsGrid.innerHTML = "";
+        state.reels.forEach((reel, idx) => {
+          const card = document.createElement("article");
+          card.className = "reel-card tilt-card";
+
+          const safeHref = normalizeUrl(reel.url);
+
+          card.innerHTML = `
+            <div>
+              <span class="reel-badge">▶ Reel 0${idx + 1}</span>
+              <h3 class="reel-title">${reel.title}</h3>
+              <div class="reel-url-preview">${safeHref}</div>
+            </div>
+            <a href="${safeHref}" target="_blank" rel="noopener noreferrer" class="btn btn-reels" style="width: 100%;">
+              مشاهدة الفيديو على إنستغرام
+            </a>
+          `;
+
+          reelsGrid.appendChild(card);
+        });
+
+        renderAdminReels();
+      }
+
+      // Gallery
+      const galleryGrid = document.getElementById("galleryGrid");
+      const galleryFileInput = document.getElementById("galleryFileInput");
+
+      function renderGallery() {
+        galleryGrid.innerHTML = "";
+        state.gallery.forEach((item) => {
+          const card = document.createElement("div");
+          card.className = "gallery-item";
+
+          const img = document.createElement("img");
+          img.src = item.src;
+          img.alt = item.label;
+
+          const fallback = document.createElement("div");
+          fallback.className = "gallery-placeholder";
+          fallback.innerHTML = `<strong>${item.label}</strong><span>إضافة صورة من الجهاز</span>`;
+
+          img.addEventListener("load", () => {
+            fallback.style.display = "none";
+          });
+
+          img.addEventListener("error", () => {
+            img.style.display = "none";
+            fallback.style.display = "flex";
+          });
+
+          const caption = document.createElement("div");
+          caption.className = "gallery-caption";
+          caption.textContent = item.label;
+
+          card.appendChild(img);
+          card.appendChild(fallback);
+          card.appendChild(caption);
+          galleryGrid.appendChild(card);
+        });
+      }
+
+      document.getElementById("addGalleryPhotoBtn").addEventListener("click", () => {
+        galleryFileInput.value = "";
+        galleryFileInput.click();
+      });
+
+      galleryFileInput.addEventListener("change", (e) => {
+        const files = Array.from(e.target.files || []);
+        files.forEach((file) => {
+          state.gallery.push({
+            src: URL.createObjectURL(file),
+            label: file.name
+          });
+        });
+        renderGallery();
+      });
+
+      // Service selection into booking form
+      const serviceSelect = document.getElementById("serviceSelect");
+      document.querySelectorAll(".select-service-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const chosen = btn.getAttribute("data-service");
+          if (chosen && serviceSelect) {
+            serviceSelect.value = chosen;
+          }
+          document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      // WhatsApp & Settings sync
+      function syncContactLinks() {
+        const cleanWa = state.settings.whatsapp.replace(/\D/g, "") || "212637091367";
+        const cleanIg = state.settings.instagram.replace(/^@/, "") || "salah_.eddine.dahbi";
+        const formattedIg = "@" + cleanIg;
+        const pageUrl = `https://www.instagram.com/${cleanIg}/`;
+
+        document.getElementById("headerLocation").textContent = `${state.settings.city} • 3D Grooming Studio`;
+        document.getElementById("studioLocationTitle").textContent = state.settings.city;
+        document.getElementById("displayPhone").textContent = state.settings.phoneDisplay;
+        document.getElementById("displayInsta").textContent = formattedIg;
+        document.getElementById("displayCity").textContent = state.settings.city;
+        document.getElementById("footerInfo").textContent = `${state.settings.city} • واتساب: ${state.settings.phoneDisplay} • إنستغرام: ${formattedIg}`;
+
+        const directMsg = encodeURIComponent("لمزيد من المعلومات المرجو التواصل معي عبر الواتساب");
+        document.getElementById("directWhatsappBtn").href = `https://wa.me/${cleanWa}?text=${directMsg}`;
+        document.getElementById("heroWhatsappLink").href = `https://wa.me/${cleanWa}`;
+        document.getElementById("footerWaLink").href = `https://wa.me/${cleanWa}`;
+        document.getElementById("footerInstaLink").href = pageUrl;
+        document.getElementById("reelsPageTopBtn").href = pageUrl;
+        document.getElementById("reelsOutroBtn").href = pageUrl;
+      }
+
+      // Booking requests -> Admin Dashboard
+      const bookingForm = document.getElementById("bookingForm");
+      const bookingStatusNote = document.getElementById("bookingStatusNote");
+
+      function buildBookingMessage(name, service, date, note) {
+        let message = `مرحباً Barber Salah Eddine Dahbi
+الاسم: ${name}
+الخدمة: ${service}`;
+        if (date) message += `
+التوقيت: ${date}`;
+        if (note) message += `
+ملاحظة: ${note}`;
+        return message;
+      }
+
+      bookingForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("clientName").value.trim();
+        if (!name) return;
+
+        const service = serviceSelect.value;
+        const date = document.getElementById("preferredDate").value.trim();
+        const note = document.getElementById("clientNote").value.trim();
+
+        const newReq = {
+          id: "REQ-" + Date.now().toString().slice(-6),
+          name,
+          service,
+          date: date || "غير محدد",
+          note: note || "—",
+          status: "جديد",
+          createdAt: new Date().toLocaleString("ar-MA", { dateStyle: "short", timeStyle: "short" })
+        };
+
+        state.requests.unshift(newReq);
+        savePersistentState();
+        renderAdminRequests();
+        bookingForm.reset();
+        bookingStatusNote.textContent = "تم إرسال الطلب إلى لوحة التحكم";
+      });
+
+      document.getElementById("sendWhatsappBookingBtn").addEventListener("click", () => {
+        const name = document.getElementById("clientName").value.trim() || "زبون";
+        const service = serviceSelect.value;
+        const date = document.getElementById("preferredDate").value.trim();
+        const note = document.getElementById("clientNote").value.trim();
+        const cleanWa = state.settings.whatsapp.replace(/\D/g, "") || "212637091367";
+
+        const message = buildBookingMessage(name, service, date, note);
+        window.open(`https://wa.me/${cleanWa}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+      });
+
+      function renderAdminRequests() {
+        const container = document.getElementById("adminRequestsContainer");
+        if (!container) return;
+        container.innerHTML = "";
+
+        if (!state.requests.length) {
+          container.innerHTML = `<p class="request-meta">لا توجد طلبات حجز حالياً.</p>`;
+          return;
+        }
+
+        state.requests.forEach((req, index) => {
+          const card = document.createElement("div");
+          card.className = "request-item-card";
+
+          const isDone = req.status === "مؤكد";
+          card.innerHTML = `
+            <div class="request-top">
+              <strong>${req.name} — ${req.service}</strong>
+              <span class="request-badge ${isDone ? "done" : ""}">${req.status}</span>
+            </div>
+            <div class="request-meta">التوقيت: ${req.date} • الملاحظة: ${req.note}</div>
+            <div class="request-meta">رقم الطلب: ${req.id} • ${req.createdAt}</div>
+            <div class="request-actions"></div>
+          `;
+
+          const actionsRow = card.querySelector(".request-actions");
+
+          const confirmBtn = document.createElement("button");
+          confirmBtn.type = "button";
+          confirmBtn.className = "btn btn-primary";
+          confirmBtn.style.padding = "6px 12px";
+          confirmBtn.style.fontSize = "0.8rem";
+          confirmBtn.textContent = isDone ? "إرجاع لجديد" : "تأكيد الطلب";
+          confirmBtn.addEventListener("click", () => {
+            state.requests[index].status = isDone ? "جديد" : "مؤكد";
+            savePersistentState();
+            renderAdminRequests();
+          });
+
+          const deleteBtn = document.createElement("button");
+          deleteBtn.type = "button";
+          deleteBtn.className = "btn btn-danger";
+          deleteBtn.style.padding = "6px 12px";
+          deleteBtn.style.fontSize = "0.8rem";
+          deleteBtn.textContent = "حذف";
+          deleteBtn.addEventListener("click", () => {
+            state.requests.splice(index, 1);
+            savePersistentState();
+            renderAdminRequests();
+          });
+
+          actionsRow.appendChild(confirmBtn);
+          actionsRow.appendChild(deleteBtn);
+          container.appendChild(card);
+        });
+      }
+
+      document.getElementById("clearRequestsBtn").addEventListener("click", () => {
+        state.requests = [];
+        savePersistentState();
+        renderAdminRequests();
+        adminSaveStatus.textContent = "تم حذف جميع الطلبات";
+      });
+
+      // Admin Modal (PIN hidden from public UI)
+      const adminModal = document.getElementById("adminModal");
+      const pinForm = document.getElementById("pinForm");
+      const adminPinInput = document.getElementById("adminPinInput");
+      const pinError = document.getElementById("pinError");
+      const adminDashboard = document.getElementById("adminDashboard");
+      const adminSaveStatus = document.getElementById("adminSaveStatus");
+
+      function openAdmin() {
+        pinError.textContent = "";
+        adminSaveStatus.textContent = "";
+        adminPinInput.value = "";
+        adminModal.classList.add("open");
+        adminPinInput.focus();
+      }
+
+      function closeAdmin() {
+        adminModal.classList.remove("open");
+      }
+
+      document.getElementById("openAdminBtn").addEventListener("click", openAdmin);
+      document.getElementById("closeAdminBtn").addEventListener("click", closeAdmin);
+      adminModal.addEventListener("click", (e) => {
+        if (e.target === adminModal) closeAdmin();
+      });
+
+      pinForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (adminPinInput.value.trim() === ADMIN_PIN) {
+          pinError.textContent = "";
+          pinForm.style.display = "none";
+          adminDashboard.style.display = "block";
+          document.getElementById("editCity").value = state.settings.city;
+          document.getElementById("editWhatsapp").value = state.settings.whatsapp;
+          document.getElementById("editInstagram").value = state.settings.instagram;
+          renderAdminRequests();
+          renderAdminReels();
+        } else {
+          pinError.textContent = "الرمز غير صحيح";
+        }
+      });
+
+      document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+        const cityVal = document.getElementById("editCity").value.trim();
+        const waVal = document.getElementById("editWhatsapp").value.trim();
+        const igVal = document.getElementById("editInstagram").value.trim();
+
+        if (cityVal) state.settings.city = cityVal;
+        if (waVal) {
+          const digits = waVal.replace(/\D/g, "");
+          if (digits) {
+            state.settings.whatsapp = digits;
+            state.settings.phoneDisplay = "+" + digits;
+          }
+        }
+        if (igVal) {
+          state.settings.instagram = igVal.startsWith("@") ? igVal : "@" + igVal;
+        }
+
+        savePersistentState();
+        syncContactLinks();
+        adminSaveStatus.textContent = "تم حفظ المعلومات";
+      });
+
+      function renderAdminReels() {
+        const container = document.getElementById("adminReelsContainer");
+        if (!container) return;
+        container.innerHTML = "";
+        state.reels.forEach((reel, idx) => {
+          const card = document.createElement("div");
+          card.className = "admin-reel-card";
+
+          const label = document.createElement("strong");
+          label.textContent = reel.title;
+
+          const input = document.createElement("input");
+          input.type = "url";
+          input.value = reel.url;
+          input.placeholder = "https://www.instagram.com/reel/...";
+          input.style.padding = "9px 11px";
+          input.style.borderRadius = "8px";
+          input.style.border = "1px solid var(--border-subtle)";
+          input.style.background = "rgba(12, 11, 9, 0.85)";
+          input.style.color = "var(--cream)";
+          input.style.fontSize = "0.85rem";
+
+          const saveBtn = document.createElement("button");
+          saveBtn.type = "button";
+          saveBtn.className = "btn btn-primary";
+          saveBtn.style.padding = "7px 12px";
+          saveBtn.style.fontSize = "0.82rem";
+          saveBtn.textContent = "حفظ الرابط";
+          saveBtn.addEventListener("click", () => {
+            state.reels[idx].url = normalizeUrl(input.value);
+            savePersistentState();
+            renderReels();
+            adminSaveStatus.textContent = `تم تحديث ${reel.title}`;
+          });
+
+          card.appendChild(label);
+          card.appendChild(input);
+          card.appendChild(saveBtn);
+          container.appendChild(card);
+        });
+      }
+
+      loadSavedState();
+      syncContactLinks();
+      renderReels();
+      renderGallery();
+      renderAdminRequests();
+    })();
+  </script>
+</body>
+</html>
